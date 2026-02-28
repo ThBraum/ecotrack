@@ -96,7 +96,9 @@ async def get_paginated_telemetry(
     if sensor_id:
         match_filter["metadata.sensor_id"] = sensor_id
 
-    cursor = database[collection_name].find(match_filter).sort("timestamp", -1).skip(skip).limit(size)
+    cursor = (
+        database[collection_name].find(match_filter).sort("timestamp", -1).skip(skip).limit(size)
+    )
     items = await cursor.to_list(length=size)
     total = await database[collection_name].count_documents(match_filter)
 

@@ -614,23 +614,23 @@ db.telemetry.createIndex(
 ## 🐛 Troubleshooting
 
 ### Issue: "Directory 'static' does not exist"
-**Cause**: Docker build missing static files  
+**Cause**: Docker build missing static files
 **Solution**: Ensure `COPY static ./static` is in `Dockerfile`
 
 ### Issue: "Connection refused" (MongoDB)
-**Cause**: MongoDB container not ready  
+**Cause**: MongoDB container not ready
 **Solution**: Add `depends_on` in `docker-compose.yml` or implement health checks
 
 ### Issue: "Python 3.14.2 not allowed"
-**Cause**: Poetry constraint `python = ">=3.11,<3.13"`  
+**Cause**: Poetry constraint `python = ">=3.11,<3.13"`
 **Solution**: Install Python 3.12 via `brew install python@3.12` and `poetry env use python3.12`
 
 ### Issue: Simulator not loading `.env`
-**Cause**: Missing dotenv loading  
+**Cause**: Missing dotenv loading
 **Solution**: Ensure `_load_dotenv()` function is called in `simulator.py`
 
 ### Issue: WebSocket connection fails
-**Cause**: API not serving static files  
+**Cause**: API not serving static files
 **Solution**: Check logs for "Static directory not found" warnings, verify `static/` exists
 
 ---

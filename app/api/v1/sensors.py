@@ -17,6 +17,7 @@ async def sensor_stats(sensor_id: str) -> TelemetryStats:
     stats = await get_last_hour_stats(database, collection_name, sensor_id)
     return TelemetryStats(**stats)
 
+
 @router.get("/telemetry", response_model=PaginatedTelemetry)
 async def list_telemetry(
     page: int = Query(1, ge=1),
