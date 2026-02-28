@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>EcoTrack Alerts</title>
+        <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      h1 { margin-bottom: 0.5rem; }
+      #status { margin-bottom: 1rem; }
+      ul { padding-left: 1rem; }
+    </style>
+    </head>
+    <body>
+        <h1>EcoTrack Alerts</h1>
+        <div id="status">Conectando...</div>
+        <ul id="alerts"></ul>
+
+        <script>
+      const statusEl = document.getElementById("status");
+      const listEl = document.getElementById("alerts");
+      const ws = new WebSocket("ws://localhost:8000/v1/alerts");
+
+      ws.onopen = () => {
+        statusEl.textContent = "WebSocket conectado.";
+        ws.send("ping");
+      };
+
+      ws.onmessage = (event) => {
+        const item = document.createElement("li");
+        item.textContent = event.data;
+        listEl.prepend(item);
+      };
+
+      ws.onerror = () => {
+        statusEl.textContent = "Erro no WebSocket.";
+      };
+
+      ws.onclose = () => {
+        statusEl.textContent = "WebSocket fechado.";
+      };
+    </script>
+    </body>
+</html>
